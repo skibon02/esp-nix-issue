@@ -1,0 +1,17 @@
+[package]
+name = "esp-nix"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "esp-nix"
+harness = false # do not use the built-in cargo test harness -> resolve rust-analyzer errors
+
+[dependencies]
+log = { version = "0.4", default-features = false }
+esp-idf-svc = { version = "0.52.1", default-features = false }
+esp-idf-sys = { version = "0.37.2", features = ["native"] }
+
+[build-dependencies]
+embuild = "0.33.0"
+
